@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Level-Up | Multi-Level Learning Platform</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body data-theme="prep">
+  <div id="app">
+    <!-- AUTH: LOGIN SCREEN -->
+    <section id="login-screen" class="screen active">
+      <div class="welcome-container">
+        <div class="welcome-hero">
+          <div class="logo-mark"><span class="logo-icon">⚡</span></div>
+          <h1 class="welcome-title">English <span class="gradient-text">Level-Up</span></h1>
+          <p class="welcome-subtitle">Your 30-Day Journey to English Confidence</p>
+        </div>
+        <div class="welcome-card auth-card">
+          <h3 style="margin-bottom:16px;">Log In</h3>
+          <div class="input-group">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" placeholder="Enter your username" autocomplete="username">
+          </div>
+          <div class="input-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password">
+          </div>
+          <div class="auth-error" id="login-error" style="display:none;"></div>
+          <button class="btn btn-primary btn-lg" id="btn-login" disabled>Log In <span class="btn-arrow">→</span></button>
+          <div class="auth-switch">
+            <span>Don't have an account?</span>
+            <button class="btn btn-ghost" id="btn-go-signup">Sign Up</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTH: SIGNUP SCREEN -->
+    <section id="signup-screen" class="screen">
+      <div class="welcome-container">
+        <div class="welcome-hero">
+          <div class="logo-mark"><span class="logo-icon">⚡</span></div>
+          <h1 class="welcome-title">Create <span class="gradient-text">Account</span></h1>
+          <p class="welcome-subtitle">Start your English learning journey</p>
+        </div>
+        <div class="welcome-card auth-card">
+          <h3 style="margin-bottom:16px;">Sign Up</h3>
+          <div class="input-group">
+            <label for="signup-username">Username <span style="font-size:0.75rem;color:var(--text-muted);">(letters, numbers, underscore)</span></label>
+            <input type="text" id="signup-username" placeholder="Choose a username" autocomplete="off">
+          </div>
+          <div class="input-group">
+            <label for="signup-password">Password</label>
+            <input type="password" id="signup-password" placeholder="Choose a password" autocomplete="new-password">
+          </div>
+          <div class="input-group">
+            <label for="signup-name">Your Name</label>
+            <input type="text" id="signup-name" placeholder="Enter your name" autocomplete="off">
+          </div>
+          <div class="input-group">
+            <label for="signup-grade">Grade / Year <span style="font-size:0.75rem;color:var(--text-muted);">(optional)</span></label>
+            <input type="text" id="signup-grade" placeholder="e.g. Year 7, Grade 10" autocomplete="off">
+          </div>
+          <div class="input-group">
+            <label for="signup-age">Age <span style="font-size:0.75rem;color:var(--text-muted);">(optional)</span></label>
+            <input type="number" id="signup-age" placeholder="e.g. 13" min="5" max="99" autocomplete="off">
+          </div>
+          <div class="auth-error" id="signup-error" style="display:none;"></div>
+          <button class="btn btn-primary btn-lg" id="btn-signup" disabled>Create Account <span class="btn-arrow">→</span></button>
+          <div class="auth-switch">
+            <span>Already have an account?</span>
+            <button class="btn btn-ghost" id="btn-go-login">Log In</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WELCOME SCREEN -->
+    <section id="welcome-screen" class="screen">
+      <div class="welcome-container">
+        <div class="welcome-hero">
+          <div class="logo-mark"><span class="logo-icon">⚡</span></div>
+          <h1 class="welcome-title">English <span class="gradient-text">Level-Up</span></h1>
+          <p class="welcome-subtitle">Your 30-Day Journey to English Confidence</p>
+          <p class="welcome-desc">A personalized program designed to boost your reading, grammar, vocabulary, and confidence — one day at a time.</p>
+        </div>
+        <div class="welcome-card">
+          <div class="input-group">
+            <label for="student-name">What's your name?</label>
+            <input type="text" id="student-name" placeholder="Enter your name here..." autocomplete="off">
+          </div>
+          <button class="btn btn-primary btn-lg" id="btn-start-journey" disabled>
+            Start Your Learning Journey <span class="btn-arrow">→</span>
+          </button>
+          <button class="btn btn-ghost" id="btn-continue-journey" style="display:none;">
+            Continue Where You Left Off <span class="btn-arrow">→</span>
+          </button>
+          <button class="btn btn-ghost" id="btn-change-level" style="display:none;">
+            Change Stage or Level
+          </button>
+        </div>
+        <div class="welcome-goals">
+          <h3>What You'll Achieve in 30 Days</h3>
+          <div class="goals-grid">
+            <div class="goal-item"><span class="goal-icon">📖</span><span>Stronger Reading Skills</span></div>
+            <div class="goal-item"><span class="goal-icon">🧠</span><span>Better Comprehension</span></div>
+            <div class="goal-item"><span class="goal-icon">✏️</span><span>Improved Grammar</span></div>
+            <div class="goal-item"><span class="goal-icon">💬</span><span>Wider Vocabulary</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE SELECTION -->
+    <section id="stage-screen" class="screen">
+      <div class="selection-container">
+        <div class="selection-header">
+          <button class="btn btn-icon" id="btn-back-to-welcome">← Back</button>
+          <h2>Choose Your Stage</h2>
+          <p>Select the school stage that matches your age</p>
+        </div>
+        <div class="stage-cards">
+          <div class="stage-card" data-stage="primary">
+            <div class="stage-card-icon">🌱</div>
+            <h3>Primary</h3>
+            <p class="stage-card-years">Year 3 – 6</p>
+            <p class="stage-card-ages">Ages 8 – 11</p>
+            <p class="stage-card-desc">Build your English foundation with fun and engaging activities</p>
+            <div class="stage-card-levels">Pre-A1 · A1 · A2</div>
+          </div>
+          <div class="stage-card" data-stage="prep">
+            <div class="stage-card-icon">🚀</div>
+            <h3>Preparatory</h3>
+            <p class="stage-card-years">Year 7 – 9</p>
+            <p class="stage-card-ages">Ages 12 – 15</p>
+            <p class="stage-card-desc">Strengthen your skills with challenging reading and grammar</p>
+            <div class="stage-card-levels">A2 · A2-B1 · B1</div>
+          </div>
+          <div class="stage-card" data-stage="secondary">
+            <div class="stage-card-icon">🎓</div>
+            <h3>Secondary</h3>
+            <p class="stage-card-years">Year 10 – 12</p>
+            <p class="stage-card-ages">Ages 15 – 18</p>
+            <p class="stage-card-desc">Master advanced English for exams and academic success</p>
+            <div class="stage-card-levels">B1 · B2 · C1</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL SELECTION -->
+    <section id="level-screen" class="screen">
+      <div class="selection-container">
+        <div class="selection-header">
+          <button class="btn btn-icon" id="btn-back-to-stage">← Back</button>
+          <h2>Choose Your Level</h2>
+          <p id="level-screen-subtitle">Select the level that best matches your English</p>
+        </div>
+        <div class="level-cards" id="level-cards"></div>
+        <div class="placement-test-cta">
+          <p>Not sure about your level?</p>
+          <button class="btn btn-secondary" id="btn-take-placement">Take a Quick Placement Test</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLACEMENT TEST -->
+    <section id="placement-screen" class="screen">
+      <div class="test-container">
+        <div class="test-header">
+          <h2>Placement Test</h2>
+          <p>Answer these questions to find your best level. Don't worry — there are no wrong answers here!</p>
+          <div class="test-progress-bar"><div class="test-progress-fill" id="placement-progress"></div></div>
+          <span class="test-step-label" id="placement-step-label">Question 1 of 15</span>
+        </div>
+        <div id="placement-content"></div>
+        <div class="test-nav">
+          <button class="btn btn-primary" id="placement-next">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BASELINE TEST -->
+    <section id="baseline-screen" class="screen">
+      <div class="test-container">
+        <div class="test-header">
+          <button class="btn btn-icon" id="btn-back-from-baseline" style="margin-bottom:12px;">← Back to Level Selection</button>
+          <h2>Diagnostic Assessment</h2>
+          <p>Let's see where you are right now. This helps us track your improvement.</p>
+          <div class="test-progress-bar"><div class="test-progress-fill" id="baseline-progress"></div></div>
+          <span class="test-step-label" id="baseline-step-label">Part 1 of 3: Reading</span>
+        </div>
+        <div id="baseline-content"></div>
+        <div class="test-nav">
+          <button class="btn btn-secondary" id="baseline-prev" style="display:none;">← Previous</button>
+          <button class="btn btn-primary" id="baseline-next" disabled>Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard-screen" class="screen">
+      <nav class="top-nav">
+        <div class="nav-left">
+          <span class="nav-logo">⚡</span>
+          <span class="nav-title">English Level-Up</span>
+          <span class="nav-level-badge" id="nav-level-badge" style="cursor:pointer;" title="Click to change level"></span>
+        </div>
+        <div class="nav-right">
+          <button class="btn btn-icon" id="btn-change-level-dash" style="font-size:0.7rem;padding:4px 10px;opacity:0.7;" title="Change Stage or Level">🔄</button>
+          <div class="nav-stat"><span class="stat-icon">🔥</span><span class="stat-value" id="nav-streak">0</span></div>
+          <div class="nav-stat"><span class="stat-icon">⭐</span><span class="stat-value" id="nav-xp">0 XP</span></div>
+          <span class="nav-user" id="nav-username"></span>
+          <button class="btn btn-icon btn-logout" id="btn-logout" title="Log Out">↪</button>
+        </div>
+      </nav>
+      <div class="dashboard-content">
+        <div class="dashboard-welcome" id="dashboard-greeting"></div>
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-card-icon">📅</div><div class="stat-card-info"><span class="stat-card-value" id="stat-days-done">0</span><span class="stat-card-label">Days Completed</span></div></div>
+          <div class="stat-card"><div class="stat-card-icon">📊</div><div class="stat-card-info"><span class="stat-card-value" id="stat-accuracy">0%</span><span class="stat-card-label">Avg Accuracy</span></div></div>
+          <div class="stat-card"><div class="stat-card-icon">⭐</div><div class="stat-card-info"><span class="stat-card-value" id="stat-total-xp">0</span><span class="stat-card-label">Total XP</span></div></div>
+          <div class="stat-card"><div class="stat-card-icon">🔥</div><div class="stat-card-info"><span class="stat-card-value" id="stat-streak">0</span><span class="stat-card-label">Day Streak</span></div></div>
+        </div>
+        <div class="progress-overview">
+          <h3>Overall Progress</h3>
+          <div class="progress-bar-lg"><div class="progress-fill-lg" id="overall-progress-fill"></div></div>
+          <span class="progress-label" id="overall-progress-label">0% Complete</span>
+        </div>
+        <div class="section-header">
+          <h3>30-Day Roadmap</h3>
+          <div class="week-tabs">
+            <button class="week-tab active" data-week="all">All</button>
+            <button class="week-tab" data-week="1">Week 1</button>
+            <button class="week-tab" data-week="2">Week 2</button>
+            <button class="week-tab" data-week="3">Week 3</button>
+            <button class="week-tab" data-week="4">Week 4</button>
+          </div>
+        </div>
+        <div class="roadmap-grid" id="roadmap-grid"></div>
+        <div class="achievements-section">
+          <h3>Achievements</h3>
+          <div class="badges-grid" id="badges-grid"></div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <button class="bottom-nav-btn active" data-view="dashboard"><span>🏠</span>Home</button>
+        <button class="bottom-nav-btn" data-view="progress"><span>📊</span>Progress</button>
+        <button class="bottom-nav-btn" data-view="report"><span>📋</span>Report</button>
+      </div>
+    </section>
+
+    <!-- LESSON SCREEN -->
+    <section id="lesson-screen" class="screen">
+      <nav class="lesson-nav">
+        <button class="btn btn-icon" id="btn-back-dashboard">← Back</button>
+        <div class="lesson-nav-info">
+          <span id="lesson-day-label">Day 1</span>
+          <span id="lesson-title-label">Lesson Title</span>
+        </div>
+        <div class="lesson-xp-badge"><span id="lesson-xp-earned">0 XP</span></div>
+      </nav>
+      <div class="lesson-progress-bar"><div class="lesson-progress-fill" id="lesson-progress-fill"></div></div>
+      <div class="lesson-content" id="lesson-content"></div>
+    </section>
+
+    <!-- PROGRESS SCREEN -->
+    <section id="progress-screen" class="screen">
+      <nav class="top-nav">
+        <div class="nav-left">
+          <button class="btn btn-icon" id="btn-back-from-progress">← Back</button>
+          <span class="nav-title">Progress Analytics</span>
+        </div>
+      </nav>
+      <div class="progress-content" id="progress-content"></div>
+    </section>
+
+    <!-- REPORT SCREEN -->
+    <section id="report-screen" class="screen">
+      <nav class="top-nav">
+        <div class="nav-left">
+          <button class="btn btn-icon" id="btn-back-from-report">← Back</button>
+          <span class="nav-title">Final Report</span>
+        </div>
+      </nav>
+      <div class="report-content" id="report-content"></div>
+    </section>
+
+    <!-- FINAL TEST SCREEN -->
+    <section id="final-test-screen" class="screen">
+      <div class="test-container">
+        <div class="test-header">
+          <h2>Final Assessment</h2>
+          <p>Show what you've learned! Take your time and do your best.</p>
+          <div class="test-progress-bar"><div class="test-progress-fill" id="final-progress"></div></div>
+          <span class="test-step-label" id="final-step-label">Part 1 of 3: Reading</span>
+        </div>
+        <div id="final-content"></div>
+        <div class="test-nav">
+          <button class="btn btn-secondary" id="final-prev" style="display:none;">← Previous</button>
+          <button class="btn btn-primary" id="final-next">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOAST & MODAL -->
+    <div class="toast-container" id="toast-container"></div>
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- DATA FILES: loaded dynamically by app.js -->
+  <script src="data/levels-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
